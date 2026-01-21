@@ -1,0 +1,13 @@
+# MySandbox Mattermost Docker Image
+# Based on official Mattermost image with modified webapp for iframe auto-login
+
+FROM mattermost/mattermost-team-edition:latest
+
+# Copy our modified webapp build
+# The webapp is built in the GitHub Actions workflow before this Dockerfile runs
+COPY --chown=mattermost:mattermost webapp/channels/dist/ /mattermost/client/
+
+# Expose default Mattermost port
+EXPOSE 8065
+
+# Use default entrypoint from base image
